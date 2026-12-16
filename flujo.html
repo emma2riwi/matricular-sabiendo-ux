@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flujo de interacción · Matricular sabiendo</title>
+  <meta name="description" content="Flujo de interacción del asistente Matricular sabiendo: qué ve el estudiante en cada paso y qué hace el asistente.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/flujo.css">
+</head>
+<body>
+  <div class="flujo">
+    <header class="barra">
+      <p class="logo-repres" role="img" aria-label="Repres Admin">
+        <span class="logo-repres__arriba" aria-hidden="true"><span>R</span><span>E</span><span>P</span><span>R</span><span>E</span><span>S</span></span>
+        <span class="logo-repres__bloque" aria-hidden="true">ADMIN</span>
+      </p>
+      <span class="barra__division" aria-hidden="true"></span>
+      <img class="barra__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="123" height="51">
+    </header>
+
+    <main class="flujo__contenido">
+      <a class="pie__enlace" href="index.html">← Volver a la maqueta</a>
+      <h1 class="flujo__titulo">Flujo de interacción</h1>
+      <p class="flujo__intro">Qué ve el estudiante en cada paso y qué hace el asistente. En todos los pasos hay una salida para hablar con un repre.</p>
+
+      <ol class="pasos">
+        <li class="paso">
+          <h2 class="paso__titulo">Entra al chat <span class="paso__estado">Estado: vacío</span></h2>
+          <p><strong>Ve:</strong> el aviso de límites («Soy una IA en prueba y puedo equivocarme»), preguntas sugeridas y el botón «Hablar con un repre».</p>
+        </li>
+
+        <li class="paso">
+          <h2 class="paso__titulo">Pregunta</h2>
+          <p><strong>Hace:</strong> escribe su pregunta o toca una sugerencia.</p>
+        </li>
+
+        <li class="paso">
+          <h2 class="paso__titulo">Espera <span class="paso__estado">Estado: cargando</span></h2>
+          <p><strong>Ve:</strong> «Buscando reseñas de estudiantes…». Mientras tanto, el asistente decide qué tipo de pregunta es.</p>
+        </li>
+
+        <li class="paso paso--rama">
+          <h2 class="paso__titulo">El asistente responde según lo que encuentre</h2>
+          <ul class="ramas">
+            <li class="rama rama--ok">
+              <h3>Hay reseñas suficientes <span class="paso__estado">Respuesta</span></h3>
+              <p>Responde con la fuente: cuántas reseñas, de qué semestre y la calificación promedio. Pregunta «¿Te sirvió?».</p>
+            </li>
+            <li class="rama">
+              <h3>Hay muy pocas reseñas <span class="paso__estado">Error honesto</span></h3>
+              <p>«No lo sé con seguridad». No inventa una opinión y ofrece hablar con un repre.</p>
+            </li>
+            <li class="rama">
+              <h3>Falla la conexión <span class="paso__estado">Error honesto</span></h3>
+              <p>Avisa que no pudo buscar, la pregunta no se borra y aparece «Reintentar».</p>
+            </li>
+            <li class="rama">
+              <h3>Tema delicado <span class="paso__estado">Pasa a una persona</span></h3>
+              <p>Perder una materia, estrés o ansiedad: no da una recomendación automática. Pasa a un repre y menciona bienestar universitario.</p>
+            </li>
+            <li class="rama">
+              <h3>Fuera de lo que sabe <span class="paso__estado">Error honesto</span></h3>
+              <p>«Todavía no sé responder eso». Sugiere otra pregunta o hablar con un repre.</p>
+            </li>
+          </ul>
+        </li>
+
+        <li class="paso">
+          <h2 class="paso__titulo">Habla con un repre <span class="paso__estado">Salida a una persona</span></h2>
+          <p><strong>Ve:</strong> un resumen de su pregunta y de lo que le respondió el asistente. Elige cómo quiere que lo contacten (WhatsApp, correo EAFIT o en persona) y se abre el campo de ese canal.</p>
+          <p><strong>Regla:</strong> nada se envía sin que lo apruebe con «Sí, enviar al repre».</p>
+        </li>
+      </ol>
+
+      <section class="correcciones" aria-labelledby="titulo-correcciones">
+        <h2 id="titulo-correcciones" class="paso__titulo">Lo que corregimos al probar</h2>
+        <p>Revisión interna antes de la prueba con otro equipo (no es una prueba con usuarios):</p>
+        <ul>
+          <li>«nota» y «beca» se confundían con temas delicados; ya reciben su respuesta académica.</li>
+          <li>«Me fue mal y estoy estresado» no pasaba a un repre; ahora sí, con un mensaje general.</li>
+          <li>En celular faltaba el rótulo «Maqueta · ver estado»; ahora se ve siempre.</li>
+          <li>Este enlace al flujo llevaba a una página que no existía.</li>
+        </ul>
+        <p>La prueba con otro equipo y sus hallazgos se registran en <a href="https://github.com/emma2riwi/matricular-sabiendo-ux/blob/main/PRUEBA.md">PRUEBA.md</a>.</p>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <p>Propuesta estudiantil, <strong>no es un sitio oficial de la Universidad EAFIT</strong>. Las reseñas son datos de ejemplo.</p>
+    </footer>
+  </div>
+</body>
+</html>
