@@ -14,16 +14,14 @@
 <body>
   <header class="encabezado">
     <img class="encabezado__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="72" height="48">
-    <div class="encabezado__texto">
-      <p class="encabezado__titulo">Matricular sabiendo</p>
-      <p class="encabezado__sub">Administración de Negocios · de estudiantes para estudiantes</p>
-    </div>
+    <p class="encabezado__sub micro">Administración de Negocios<br>Repres · propuesta estudiantil</p>
     <button class="boton boton--persona" type="button" commandfor="dialogo-persona" command="show-modal">
       Hablar con un repre
     </button>
   </header>
 
   <aside class="aviso" aria-labelledby="aviso-titulo">
+    <p class="micro">Aviso de límites</p>
     <p id="aviso-titulo" class="aviso__titulo">Soy una IA en prueba y puedo equivocarme.</p>
     <p class="aviso__texto">
       Recomiendo con lo que cuentan otros estudiantes, no con el plan de estudios oficial.
@@ -43,14 +41,29 @@
     </nav>
 
     <section class="vacio" aria-labelledby="vacio-titulo">
-      <h1 id="vacio-titulo" class="vacio__titulo">¿Qué vas a matricular?</h1>
-      <p class="vacio__texto">Pregúntame por una materia o electiva y te cuento qué dicen quienes ya la vieron.</p>
-      <ul class="sugerencias" aria-label="Preguntas de ejemplo">
-        <li><button type="button" class="sugerencia" data-pregunta="¿Qué electiva me recomiendan para tercer semestre?">¿Qué electiva me recomiendan para tercer semestre?</button></li>
-        <li><button type="button" class="sugerencia" data-pregunta="¿Qué tan pesada es Finanzas II?">¿Qué tan pesada es Finanzas II?</button></li>
-        <li><button type="button" class="sugerencia" data-pregunta="¿Puedo ver Microeconomía y Estadística juntas?">¿Puedo ver Microeconomía y Estadística juntas?</button></li>
-        <li><button type="button" class="sugerencia" data-pregunta="Perdí una materia y me siento mal, ¿qué hago?">Perdí una materia y me siento mal, ¿qué hago?</button></li>
-      </ul>
+      <div class="vacio__hero">
+        <p class="micro">Asistente de recomendación de materias</p>
+        <h1 id="vacio-titulo" class="vacio__titulo">Matricula<br>sabiendo.</h1>
+        <ul class="pildoras" aria-hidden="true">
+          <li>Electivas</li>
+          <li>Carga real</li>
+          <li>Reseñas de estudiantes</li>
+        </ul>
+        <figure class="vacio__foto">
+          <img src="img/campus-eafit.webp" alt="" width="1280" height="765">
+          <figcaption class="micro">Foto: Universidad EAFIT</figcaption>
+        </figure>
+      </div>
+      <div class="vacio__tarjeta">
+        <p class="micro">Empieza por aquí</p>
+        <p class="vacio__texto">Pregúntame por una materia o electiva y te cuento qué dicen quienes ya la vieron.</p>
+        <ul class="sugerencias" aria-label="Preguntas de ejemplo">
+          <li><button type="button" class="sugerencia" data-pregunta="¿Qué electiva me recomiendan para tercer semestre?">¿Qué electiva me recomiendan para tercer semestre?</button></li>
+          <li><button type="button" class="sugerencia" data-pregunta="¿Qué tan pesada es Finanzas II?">¿Qué tan pesada es Finanzas II?</button></li>
+          <li><button type="button" class="sugerencia" data-pregunta="¿Puedo ver Microeconomía y Estadística juntas?">¿Puedo ver Microeconomía y Estadística juntas?</button></li>
+          <li><button type="button" class="sugerencia" data-pregunta="Perdí una materia y me siento mal, ¿qué hago?">Perdí una materia y me siento mal, ¿qué hago?</button></li>
+        </ul>
+      </div>
     </section>
 
     <section class="conversacion" id="conversacion" role="log" aria-label="Conversación" aria-live="polite"></section>
@@ -59,7 +72,7 @@
       <label class="pregunta__label" for="campo-pregunta">Tu pregunta</label>
       <div class="pregunta__fila">
         <input class="pregunta__campo" id="campo-pregunta" name="pregunta" type="text" autocomplete="off" required
-               placeholder="Ej.: ¿Qué tan pesada es Finanzas II?">
+               placeholder="Ej.: ¿Cómo es Finanzas II?">
         <button class="boton boton--enviar" type="submit">Preguntar</button>
       </div>
     </form>
@@ -90,6 +103,7 @@
 
   <template id="tpl-usuario">
     <article class="mensaje mensaje--usuario">
+      <p class="micro">Tu pregunta</p>
       <p class="mensaje__texto"></p>
     </article>
   </template>
@@ -103,6 +117,7 @@
 
   <template id="tpl-respuesta">
     <article class="mensaje mensaje--asistente">
+      <p class="micro">Lo que dicen los estudiantes</p>
       <p class="mensaje__texto"></p>
       <aside class="fuente" aria-label="Fuente de la respuesta">
         <p class="fuente__titulo">Fuente <span class="etiqueta">Dato de ejemplo</span></p>
@@ -117,6 +132,7 @@
 
   <template id="tpl-error">
     <article class="mensaje mensaje--asistente mensaje--error" role="alert">
+      <p class="micro">Respuesta honesta</p>
       <p class="mensaje__titulo"></p>
       <p class="mensaje__texto"></p>
       <div class="mensaje__acciones">

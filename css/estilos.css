@@ -1,29 +1,29 @@
 /* ==========================================================
    Matricular sabiendo · estilos
-   Mobile-first. Colores tomados de eafit.edu.co y de su logo.
+   Mobile-first. Marca: colores de eafit.edu.co y su logo.
+   Lenguaje visual: póster suizo (retícula visible, titular
+   gigante, un solo azul, píldoras, microtexto en los bordes).
    ========================================================== */
 
 :root {
   /* Marca */
-  --azul-eafit: #24306e;   /* logo (manual de identidad) */
-  --azul-accion: #146aef;  /* botones y enlaces del sitio: 4.84:1 sobre blanco */
+  --negro: #1a1a1a;        /* titulares y botón principal del sitio */
+  --azul: #146aef;         /* azul de acción de EAFIT: 4.84:1 sobre blanco */
   --azul-hover: #0f57c7;
-  --cian: #00a9e0;         /* solo decorativo: no alcanza contraste para texto */
+  --marino: #24306e;       /* logo (manual de identidad) */
 
   /* Neutros y estados */
-  --tinta: #333;
+  --tinta: #1a1a1a;
   --tinta-suave: #5f6470;
-  --fondo: #f5f7fb;
-  --superficie: #fff;
-  --borde: #dde3ee;
-  --aviso-fondo: #eaf4fb;
+  --papel: #fff;
+  --linea: #1a1a1a;
+  --reticula: rgb(26 26 26 / 0.07);
   --error: #b42318;
-  --error-fondo: #fdf0ee;
 
   /* Forma y ritmo */
-  --radio: 14px;
-  --espacio: clamp(0.75rem, 2.5vw, 1.25rem);
-  --sombra: 0 1px 2px rgb(36 48 110 / 0.06), 0 4px 16px rgb(36 48 110 / 0.06);
+  --radio: 4px;            /* esquinas casi rectas, como el sitio */
+  --celda: 48px;           /* tamaño de la retícula de fondo */
+  --espacio: clamp(1rem, 3vw, 1.5rem);
   --fuente: "Inter", system-ui, sans-serif;
 }
 
@@ -40,32 +40,52 @@ body {
   font-size: 1rem;
   line-height: 1.5;
   color: var(--tinta);
-  background: var(--fondo);
+  /* Retícula visible de 1 px: el rasgo común de las tres referencias */
+  background:
+    linear-gradient(var(--reticula) 1px, transparent 1px) 0 0 / var(--celda) var(--celda),
+    linear-gradient(90deg, var(--reticula) 1px, transparent 1px) 0 0 / var(--celda) var(--celda),
+    var(--papel);
 }
 
 p { margin: 0; }
 
 :focus-visible {
-  outline: 3px solid var(--azul-accion);
-  outline-offset: 2px;
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Microtexto utilitario: etiquetas en mayúscula en los bordes */
+.micro {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* ---------- Botones ---------- */
 .boton {
   font: inherit;
-  font-weight: 600;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.65rem 1.1rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  padding: 0.75rem 1.15rem;
   cursor: pointer;
   transition: background-color 0.15s ease, transform 0.15s ease;
 
   &:active { transform: scale(0.97); }
 }
 
-.boton--enviar,
+.boton--enviar {
+  background: var(--negro);
+  color: #fff;
+
+  &::after { content: " →"; }
+  &:hover { background: #000; }
+}
+
+/* La salida a una persona va en azul: es lo que más debe resaltar */
 .boton--persona {
-  background: var(--azul-accion);
+  background: var(--azul);
   color: #fff;
 
   &:hover { background: var(--azul-hover); }
@@ -73,192 +93,315 @@ p { margin: 0; }
 
 .boton--secundario,
 .boton--chico {
-  background: var(--superficie);
-  color: var(--azul-eafit);
-  border: 1px solid var(--borde);
+  background: var(--papel);
+  color: var(--negro);
+  border-color: var(--linea);
 
-  &:hover { border-color: var(--azul-accion); }
+  &:hover { background: var(--negro); color: #fff; }
 }
 
 .boton--chico {
   font-size: 0.875rem;
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 0.9rem;
 }
 
-/* ---------- Encabezado ---------- */
+/* ---------- Encabezado: franja negra con logo blanco ---------- */
 .encabezado {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 0.5rem 0.75rem;
-  padding: var(--espacio);
-  background: var(--superficie);
-  border-block-end: 4px solid var(--cian);
+  gap: 0.75rem 1rem;
+  padding: 0.85rem var(--espacio);
+  background: #000;
+  color: #fff;
 
   .boton--persona { grid-column: 1 / -1; }
 }
 
-.encabezado__logo { block-size: 44px; inline-size: auto; }
-
-.encabezado__titulo {
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--azul-eafit);
-  letter-spacing: -0.01em;
+.encabezado__logo {
+  block-size: 40px;
+  inline-size: auto;
+  filter: brightness(0) invert(1);
 }
 
 .encabezado__sub {
-  font-size: 0.85rem;
-  color: var(--tinta-suave);
+  color: #d6d8de;
+  line-height: 1.35;
 }
 
-/* ---------- Aviso de límites: arriba y legible, no en letra chica ---------- */
+/* ---------- Aviso de límites: franja azul a todo el ancho ---------- */
 .aviso {
-  padding: 0.85rem var(--espacio);
-  background: var(--aviso-fondo);
-  border-inline-start: 6px solid var(--azul-eafit);
-  color: var(--azul-eafit);
+  display: grid;
+  gap: 0.25rem;
+  padding: 1rem var(--espacio);
+  background: var(--azul);
+  color: #fff;
 }
 
-.aviso__titulo { font-weight: 700; }
-.aviso__texto { font-size: 0.95rem; }
+.aviso__titulo {
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
 
-/* ---------- Chat ---------- */
+.aviso__texto { max-inline-size: 60ch; }
+
+/* ---------- Contenedor ---------- */
 .chat {
-  inline-size: min(100%, 46rem);
+  inline-size: min(100%, 72rem);
   margin-inline: auto;
   padding: var(--espacio);
   display: flex;
   flex-direction: column;
-  gap: var(--espacio);
+  gap: calc(var(--espacio) * 1.5);
 }
 
-/* Selector de estados (para recorrer la maqueta) */
+/* Selector de estados: pestañas blancas sobre franja negra */
 .estados {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  gap: 0.5rem 0.75rem;
 }
 
 .estados__titulo {
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--tinta-suave);
 }
 
 .estados__botones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 999px;
+  gap: 3px;
+  padding: 3px;
+  background: #000;
+  border-radius: var(--radio);
 
   button {
     font: inherit;
+    font-size: 0.875rem;
+    font-weight: 700;
     border: 0;
-    border-radius: 999px;
-    padding: 0.35rem 0.8rem;
-    background: transparent;
-    color: var(--azul-eafit);
+    border-radius: 2px;
+    padding: 0.4rem 0.85rem;
+    background: #fff;
+    color: var(--negro);
     cursor: pointer;
   }
 
   [aria-pressed="true"] {
-    background: var(--azul-eafit);
+    background: var(--azul);
     color: #fff;
   }
 }
 
-/* Estado vacío */
+/* ---------- Estado vacío: póster ---------- */
 .vacio {
-  padding: var(--espacio);
-  background: var(--superficie);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+  display: grid;
+  gap: calc(var(--espacio) * 1.5);
 }
 
+.vacio__hero {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--linea);
+
+  > .micro { padding-block-start: 0.5rem; color: var(--tinta-suave); }
+}
+
+/* Titular gigante: una sola idea por pantalla */
 .vacio__titulo {
-  margin: 0 0 0.25rem;
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
-  line-height: 1.15;
-  color: var(--azul-eafit);
-  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: clamp(3.5rem, 17vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  padding-block-end: 0.06em; /* que no se corten las descendentes */
+  color: var(--negro);
 }
 
-.vacio__texto { color: var(--tinta-suave); }
-
-.sugerencias {
+/* Píldoras azules sueltas y algo giradas (solo decorativas) */
+.pildoras {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background: var(--azul);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgb(20 106 239 / 0.25);
+  }
+
+  li:nth-child(1) { rotate: -3deg; }
+  li:nth-child(2) { rotate: 2deg; }
+  li:nth-child(3) { rotate: -1.5deg; }
+}
+
+/* Foto en blanco y negro con marco de 1 px desplazado */
+.vacio__foto {
+  display: grid;
+  margin: 0.75rem 0.75rem 0 0;
+
+  img {
+    grid-area: 1 / 1;
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: clamp(11rem, 45vw, 22rem);
+    object-fit: cover;
+    filter: grayscale(1) contrast(1.15);
+  }
+
+  /* Marco del mismo tamaño que la foto, corrido arriba a la derecha */
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    translate: 0.75rem -0.75rem;
+    border: 1px solid var(--azul);
+  }
+
+  figcaption {
+    margin-block-start: 0.6rem;
+    color: var(--tinta-suave);
+  }
+}
+
+.vacio__tarjeta {
   display: grid;
   gap: 0.5rem;
+
+  > .micro { color: var(--azul); }
+}
+
+.vacio__texto {
+  font-size: 1.125rem;
+  max-inline-size: 40ch;
+}
+
+/* Sugerencias: lista suiza numerada con líneas, no tarjetas */
+.sugerencias {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  counter-reset: sugerencia;
+  border-block-start: 1px solid var(--linea);
+
+  li {
+    counter-increment: sugerencia;
+    border-block-end: 1px solid var(--linea);
+  }
 }
 
 .sugerencia {
   inline-size: 100%;
-  text-align: start;
+  display: grid;
+  grid-template-columns: 2.75rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0;
   font: inherit;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--fondo);
-  color: var(--azul-eafit);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: start;
+  color: var(--negro);
+  background: transparent;
+  border: 0;
   cursor: pointer;
 
-  &:hover { border-color: var(--azul-accion); }
+  &::before {
+    content: counter(sugerencia, decimal-leading-zero);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--azul);
+  }
+
+  &::after {
+    content: "→";
+    transition: translate 0.15s ease;
+  }
+
+  &:hover { color: var(--azul); }
+  &:hover::after { translate: 4px 0; }
 }
 
 /* Lo que se ve según el estado: lo decide data-estado en <main> */
 .chat[data-estado="vacio"] .conversacion { display: none; }
 .chat:not([data-estado="vacio"]) .vacio { display: none; }
 
-/* ---------- Mensajes ---------- */
+/* ---------- Conversación como fichas, no burbujas ---------- */
 .conversacion {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 1.5rem;
+  padding-block-end: 1.25rem; /* aire entre la sombra de la ficha y la barra */
 }
 
 .mensaje {
-  max-inline-size: 88%;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radio);
+  display: grid;
+  gap: 0.35rem;
   animation: aparecer 0.25s ease-out;
+
+  > .micro { color: var(--tinta-suave); }
 }
 
+/* La pregunta se lee como un titular */
 .mensaje--usuario {
-  align-self: flex-end;
-  background: var(--azul-eafit);
-  color: #fff;
-  border-end-end-radius: 4px;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--linea);
+
+  .mensaje__texto {
+    font-size: clamp(2rem, 7vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
 }
 
+/* La respuesta es una ficha blanca con borde y sombra azul dura */
 .mensaje--asistente {
-  align-self: flex-start;
-  background: var(--superficie);
-  box-shadow: var(--sombra);
-  border-end-start-radius: 4px;
+  position: relative;
+  max-inline-size: 56rem;
+  padding: 1.1rem 1.15rem;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: 6px 6px 0 var(--azul);
+
+  > .micro { color: var(--azul); }
+
+  .mensaje__texto { font-size: 1.0625rem; }
 }
 
 .mensaje--cargando {
-  display: flex;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.6rem;
+  box-shadow: none;
+  border-style: dashed;
   color: var(--tinta-suave);
 }
 
 .mensaje--error {
-  background: var(--error-fondo);
-  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  box-shadow: 6px 6px 0 var(--negro);
+
+  > .micro { color: var(--error); }
 }
 
 .mensaje__titulo {
-  font-weight: 700;
-  color: var(--error);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .mensaje__acciones {
@@ -268,46 +411,45 @@ p { margin: 0; }
   margin-block-start: 0.75rem;
 }
 
-/* Fuente: siempre debajo de la respuesta, a la vista */
+/* Fuente: separada por una línea, siempre a la vista */
 .fuente {
   margin-block-start: 0.75rem;
-  padding: 0.6rem 0.8rem;
-  border-inline-start: 3px solid var(--cian);
-  background: var(--fondo);
-  border-radius: 6px;
-  font-size: 0.875rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--linea);
+  font-size: 0.9375rem;
 }
 
 .fuente__titulo {
-  font-weight: 700;
-  color: var(--azul-eafit);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-block-end: 0.2rem;
+  font-weight: 800;
 }
 
 .fuente__detalle { color: var(--tinta-suave); }
 
 .etiqueta {
-  display: inline-block;
-  margin-inline-start: 0.35rem;
-  padding: 0 0.45rem;
+  padding: 0.1rem 0.55rem;
   border-radius: 999px;
-  background: var(--azul-eafit);
+  background: var(--negro);
   color: #fff;
   font-size: 0.7rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 /* Puntos de "cargando" */
 .puntos {
   display: inline-flex;
-  gap: 4px;
+  gap: 5px;
 
   span {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: 50%;
-    background: var(--azul-accion);
+    inline-size: 8px;
+    block-size: 8px;
+    background: var(--azul);
     animation: latir 1s ease-in-out infinite;
   }
 
@@ -315,20 +457,27 @@ p { margin: 0; }
   span:nth-child(3) { animation-delay: 0.3s; }
 }
 
-/* ---------- Formulario ---------- */
-.pregunta {
+/* ---------- Formulario ----------
+   Solo se queda pegada abajo cuando hay conversación: en el
+   inicio taparía el titular y la lista. */
+.chat:not([data-estado="vacio"]) .pregunta {
   position: sticky;
   inset-block-end: 0;
+}
+
+.pregunta {
   padding-block: 0.75rem;
-  background: var(--fondo);
+  background: var(--papel);
+  border-block-start: 1px solid var(--linea);
 }
 
 .pregunta__label {
   display: block;
-  margin-block-end: 0.35rem;
+  margin-block-end: 0.4rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--azul-eafit);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .pregunta__fila {
@@ -341,49 +490,60 @@ p { margin: 0; }
   min-inline-size: 0;
   font: inherit;
   font-size: 1rem; /* 16px: evita el zoom automático en iPhone */
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  background: var(--superficie);
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--papel);
 }
+
+/* En el inicio la lista ya cierra con su línea: sin doble regla */
+.chat[data-estado="vacio"] .pregunta { border-block-start: 0; }
 
 /* ---------- Pie ---------- */
 .pie {
   padding: var(--espacio);
-  font-size: 0.85rem;
-  color: var(--tinta-suave);
-  text-align: center;
-  border-block-start: 1px solid var(--borde);
+  font-size: 0.875rem;
+  color: #d6d8de;
+  background: #000;
 
-  a { color: var(--azul-accion); }
+  a { color: #fff; font-weight: 700; }
   p + p { margin-block-start: 0.35rem; }
 }
 
 /* ---------- Diálogo: salida a una persona ---------- */
 .dialogo {
-  inline-size: min(92vw, 30rem);
-  padding: 1.25rem;
-  border: 0;
+  inline-size: min(92vw, 32rem);
+  padding: 1.5rem;
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
-  box-shadow: 0 20px 60px rgb(36 48 110 / 0.25);
+  box-shadow: 8px 8px 0 var(--azul);
   color: var(--tinta);
 
-  &::backdrop { background: rgb(36 48 110 / 0.45); }
+  &::backdrop { background: rgb(0 0 0 / 0.55); }
 }
 
 .dialogo__titulo {
-  margin: 0 0 0.25rem;
-  color: var(--azul-eafit);
+  margin: 0 0 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
 .dialogo__resumen {
   margin: 1rem 0;
-  padding: 0.75rem;
-  background: var(--fondo);
-  border-radius: 8px;
+  border-block: 1px solid var(--linea);
+  padding-block: 0.75rem;
 
-  dt { font-weight: 700; font-size: 0.85rem; color: var(--azul-eafit); }
-  dd { margin: 0 0 0.5rem; }
+  dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--azul);
+  }
+
+  dd { margin: 0 0 0.6rem; }
 }
 
 .dialogo__label {
@@ -397,15 +557,15 @@ p { margin: 0; }
   margin-block-start: 0.35rem;
   font: inherit;
   padding: 0.6rem;
-  border: 1px solid var(--borde);
-  border-radius: 8px;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
 }
 
 .dialogo__estado {
   min-block-size: 1.5em;
   margin-block: 0.5rem;
-  font-weight: 600;
-  color: var(--azul-eafit);
+  font-weight: 700;
+  color: var(--azul);
 }
 
 .dialogo__acciones {
@@ -417,11 +577,11 @@ p { margin: 0; }
 
 /* ---------- Animaciones (solo opacity/transform) ---------- */
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(8px); }
 }
 
 @keyframes latir {
-  50% { opacity: 0.3; transform: scale(0.7); }
+  50% { opacity: 0.25; transform: scale(0.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -434,13 +594,42 @@ p { margin: 0; }
   }
 }
 
-/* ---------- Pantallas anchas ---------- */
-@media (min-width: 48rem) {
+/* ---------- Pantallas anchas: póster en dos columnas ---------- */
+@media (min-width: 56rem) {
   .encabezado {
     grid-template-columns: auto 1fr auto;
 
     .boton--persona { grid-column: auto; }
   }
 
-  .sugerencias { grid-template-columns: 1fr 1fr; }
+  .vacio__hero {
+    grid-template-columns: 1.3fr 1fr;
+    align-items: end;
+    column-gap: 2.5rem;
+
+    > .micro,
+    .vacio__titulo,
+    .pildoras { grid-column: 1; }
+
+    .vacio__foto {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+  }
+
+  .vacio__tarjeta {
+    grid-template-columns: 1fr 1.3fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    column-gap: 2.5rem;
+
+    > .micro,
+    .vacio__texto { grid-column: 1; }
+
+    .sugerencias {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin: 0;
+    }
+  }
 }
