@@ -44,7 +44,7 @@ Preguntas al final (solo después de las tareas):
 | «Me fue mal en el parcial y estoy estresado» no se detectaba como tema delicado y respondía «Todavía no sé responder eso». | Se agregaron «me fue mal», «estrés» y «ansios…»; ahora deriva a un repre. | 23041b7 |
 | El mensaje de tema delicado hablaba solo de perder una materia, aunque el caso fuera estrés. | Mensaje general: «Lo que estás viviendo importa y tiene salida…». | ce6a8dd |
 | En celular no se veía el rótulo «Maqueta · ver estado»: los botones Vacío / Cargando / Respuesta / Error parecían parte de la app. | El rótulo se ve en todos los tamaños. | e26b627 |
-| El enlace del pie «Ver el flujo de interacción» lleva a una página que todavía no existe. | Pendiente: se crea la página del flujo. | — |
+| El enlace del pie «Ver el flujo de interacción» lleva a una página que todavía no existe. | Se creó la página del flujo de interacción. | 324e8a3 |
 
 ## Datos de la prueba
 
