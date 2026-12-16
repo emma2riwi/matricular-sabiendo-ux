@@ -107,18 +107,43 @@ p, h1, h2 { margin: 0; }
   inline-size: min(100%, 27.5rem);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
+}
+
+/* Co-marca: Repres Admin | EAFIT, misma altura y una raya fina entre los dos */
+.logo-repres {
+  display: inline-grid;
+  gap: 2px;
+  font-family: "Anton", Impact, sans-serif;
+  line-height: 1;
+  color: #fbf3dc;
+}
+
+/* REPRES mide exactamente el ancho del bloque: las letras se reparten */
+.logo-repres__arriba {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+}
+
+.logo-repres__bloque {
+  padding: 0.1em 0.22em 0.04em;
+  font-size: 1.6rem;
+  background: #fbf3dc;
+  color: var(--cobalto);
+}
+
+.barra__division {
+  align-self: stretch;
+  inline-size: 1px;
+  margin-block: 4px;
+  background: rgb(255 255 255 / 0.5);
 }
 
 .barra__logo {
-  block-size: 30px;
+  block-size: 34px;
   inline-size: auto;
   filter: brightness(0) invert(1);
-}
-
-.barra__texto {
-  font-size: 0.8125rem;
-  font-weight: 500;
 }
 
 /* Selector de estados: es de la maqueta, no del asistente, por eso va afuera */

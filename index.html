@@ -7,15 +7,20 @@
   <meta name="description" content="Maqueta de un asistente con IA que recomienda materias a partir de reseñas de estudiantes. Propuesta estudiantil, no es un sitio oficial de EAFIT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/asistente.js" defer></script>
 </head>
 <body>
   <div class="escena">
     <header class="barra">
-      <img class="barra__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="72" height="48">
-      <p class="barra__texto">Repres · Administración de Negocios</p>
+      <!-- Logo Repres Admin, versión reducida (sin frase), hecho con letra real para que se vea nítido -->
+      <p class="logo-repres" role="img" aria-label="Repres Admin">
+        <span class="logo-repres__arriba" aria-hidden="true"><span>R</span><span>E</span><span>P</span><span>R</span><span>E</span><span>S</span></span>
+        <span class="logo-repres__bloque" aria-hidden="true">ADMIN</span>
+      </p>
+      <span class="barra__division" aria-hidden="true"></span>
+      <img class="barra__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="123" height="51">
     </header>
 
     <nav class="estados" aria-label="Ver cada estado de la maqueta">
