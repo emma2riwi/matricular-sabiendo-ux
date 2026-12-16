@@ -1,29 +1,22 @@
 /* ==========================================================
    Matricular sabiendo · estilos
-   Mobile-first. Colores tomados de eafit.edu.co y de su logo.
+   Mobile-first. Marca EAFIT (azul, negro, blanco, Inter).
+   Idea: fondo azul plano, UNA tarjeta blanca centrada con el
+   chat y UN recorte en blanco y negro que rompe su borde.
+   Pocas piezas y mucho aire.
    ========================================================== */
 
 :root {
-  /* Marca */
-  --azul-eafit: #24306e;   /* logo (manual de identidad) */
-  --azul-accion: #146aef;  /* botones y enlaces del sitio: 4.84:1 sobre blanco */
-  --azul-hover: #0f57c7;
-  --cian: #00a9e0;         /* solo decorativo: no alcanza contraste para texto */
-
-  /* Neutros y estados */
-  --tinta: #333;
-  --tinta-suave: #5f6470;
-  --fondo: #f5f7fb;
-  --superficie: #fff;
-  --borde: #dde3ee;
-  --aviso-fondo: #eaf4fb;
+  --cobalto: #0b45c9;      /* fondo: blanco encima da 7.3:1 */
+  --cobalto-tono: #0e4fd6; /* cuadrados tono sobre tono */
+  --azul: #146aef;         /* azul de acción de EAFIT: 4.84:1 sobre blanco */
+  --azul-texto: #0f57c7;   /* azul para texto sobre gris claro: 6.5:1 */
+  --negro: #1a1a1a;
+  --gris: #5f6470;
+  --nube: #f2f5fc;         /* fondo de los mensajes del asistente */
   --error: #b42318;
-  --error-fondo: #fdf0ee;
-
-  /* Forma y ritmo */
-  --radio: 14px;
-  --espacio: clamp(0.75rem, 2.5vw, 1.25rem);
-  --sombra: 0 1px 2px rgb(36 48 110 / 0.06), 0 4px 16px rgb(36 48 110 / 0.06);
+  --blanco: #fff;
+  --radio-burbuja: 14px;
   --fuente: "Inter", system-ui, sans-serif;
 }
 
@@ -33,166 +26,277 @@
 
 body {
   margin: 0;
-  min-block-size: 100dvh;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto;
   font-family: var(--fuente);
-  font-size: 1rem;
   line-height: 1.5;
-  color: var(--tinta);
-  background: var(--fondo);
+  color: var(--negro);
+  /* Profundidad: luz detrás de la tarjeta que se apaga hacia los
+     bordes (viñeta), sobre el cobalto de siempre */
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 42%, #2a6bff 0%, transparent 70%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 40%, #04297e 100%),
+    var(--cobalto);
+  background-attachment: fixed;
 }
 
-p { margin: 0; }
+/* Capa 2: grano de papel impreso encima de todo */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+p, h1, h2 { margin: 0; }
 
 :focus-visible {
-  outline: 3px solid var(--azul-accion);
-  outline-offset: 2px;
+  outline: 3px solid var(--blanco);
+  outline-offset: 3px;
 }
 
-/* ---------- Botones ---------- */
-.boton {
-  font: inherit;
-  font-weight: 600;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.65rem 1.1rem;
-  cursor: pointer;
-  transition: background-color 0.15s ease, transform 0.15s ease;
+.tarjeta :focus-visible,
+.dialogo :focus-visible { outline-color: var(--azul); }
 
-  &:active { transform: scale(0.97); }
+.solo-lector {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.boton--enviar,
-.boton--persona {
-  background: var(--azul-accion);
-  color: #fff;
-
-  &:hover { background: var(--azul-hover); }
-}
-
-.boton--secundario,
-.boton--chico {
-  background: var(--superficie);
-  color: var(--azul-eafit);
-  border: 1px solid var(--borde);
-
-  &:hover { border-color: var(--azul-accion); }
-}
-
-.boton--chico {
-  font-size: 0.875rem;
-  padding: 0.45rem 0.9rem;
-}
-
-/* ---------- Encabezado ---------- */
-.encabezado {
+/* ---------- Escena: todo centrado ---------- */
+.escena {
+  overflow-x: clip; /* la mano puede salir del borde sin crear scroll lateral */
+  min-block-size: 100dvh;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  padding: var(--espacio);
-  background: var(--superficie);
-  border-block-end: 4px solid var(--cian);
-
-  .boton--persona { grid-column: 1 / -1; }
+  justify-items: center;
+  align-content: start;
+  gap: 1rem;
+  padding: 1rem;
+  color: var(--blanco);
 }
 
-.encabezado__logo { block-size: 44px; inline-size: auto; }
-
-.encabezado__titulo {
-  font-weight: 800;
-  font-size: 1.2rem;
-  color: var(--azul-eafit);
-  letter-spacing: -0.01em;
+/* Capa 3: palabra gigante solo en contorno, detrás de todo.
+   El texto alternativo vacío ( / "") evita que la lean los lectores de pantalla */
+.escena::before {
+  content: "SABIENDO" / "";
+  position: fixed;
+  z-index: -1;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  translate: -50% -50%;
+  rotate: -8deg;
+  font-size: clamp(7rem, 26vw, 24rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 2px rgb(255 255 255 / 0.2);
+  pointer-events: none;
 }
 
-.encabezado__sub {
-  font-size: 0.85rem;
-  color: var(--tinta-suave);
-}
-
-/* ---------- Aviso de límites: arriba y legible, no en letra chica ---------- */
-.aviso {
-  padding: 0.85rem var(--espacio);
-  background: var(--aviso-fondo);
-  border-inline-start: 6px solid var(--azul-eafit);
-  color: var(--azul-eafit);
-}
-
-.aviso__titulo { font-weight: 700; }
-.aviso__texto { font-size: 0.95rem; }
-
-/* ---------- Chat ---------- */
-.chat {
-  inline-size: min(100%, 46rem);
-  margin-inline: auto;
-  padding: var(--espacio);
+.barra {
+  inline-size: min(100%, 27.5rem);
   display: flex;
-  flex-direction: column;
-  gap: var(--espacio);
+  align-items: center;
+  gap: 0.75rem;
 }
 
-/* Selector de estados (para recorrer la maqueta) */
+.barra__logo {
+  block-size: 30px;
+  inline-size: auto;
+  filter: brightness(0) invert(1);
+}
+
+.barra__texto {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Selector de estados: es de la maqueta, no del asistente, por eso va afuera */
 .estados {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  inline-size: min(100%, 27.5rem);
+  display: grid;
+  gap: 0.35rem;
 }
 
 .estados__titulo {
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--tinta-suave);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .estados__botones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 999px;
+  gap: 0.4rem;
 
   button {
     font: inherit;
-    border: 0;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
     border-radius: 999px;
-    padding: 0.35rem 0.8rem;
     background: transparent;
-    color: var(--azul-eafit);
+    color: var(--blanco);
     cursor: pointer;
   }
 
   [aria-pressed="true"] {
-    background: var(--azul-eafit);
-    color: #fff;
+    background: var(--blanco);
+    color: var(--cobalto);
   }
 }
 
-/* Estado vacío */
-.vacio {
-  padding: var(--espacio);
-  background: var(--superficie);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
+/* ---------- Escenario: tarjeta + recorte ---------- */
+.escenario {
+  position: relative;
+  inline-size: min(100%, 27.5rem);
+  margin-block-start: 3.25rem; /* aire para la mano en celular */
 }
 
+/* Marco fino desplazado detrás de la tarjeta */
+.escenario::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 12px -12px;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  pointer-events: none;
+}
+
+/* La mano con el libro entra por la derecha y rompe el borde superior */
+.mano {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -3.25rem;
+  inset-inline-end: -0.25rem; /* completa: el puño no se corta en el borde */
+  inline-size: 11rem;
+  block-size: auto;
+  scale: -1 1;
+  rotate: 8deg;
+  pointer-events: none;
+}
+
+/* Rayitas de énfasis junto al libro */
+.rayitas {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: -2.9rem;
+  inset-inline-end: 10.25rem;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  pointer-events: none;
+
+  i {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 0;
+    inline-size: 4px;
+    block-size: 100%;
+    border-radius: 2px;
+    background: var(--blanco);
+    transform-origin: bottom center;
+  }
+
+  i:nth-child(1) { rotate: -60deg; }
+  i:nth-child(2) { rotate: -25deg; }
+  i:nth-child(3) { rotate: 10deg; }
+}
+
+/* ---------- Tarjeta del chat ---------- */
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  block-size: min(42rem, calc(100dvh - 12rem));
+  min-block-size: 32rem;
+  background: var(--blanco);
+  color: var(--negro);
+  /* Sombra en capas: cercana y lejana, para que flote sobre la luz */
+  box-shadow:
+    0 2px 4px rgb(4 30 100 / 0.25),
+    0 24px 48px -12px rgb(4 30 100 / 0.55),
+    0 60px 120px -30px rgb(2 20 70 / 0.6);
+}
+
+.tarjeta__cabeza {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.5rem 1.25rem 1rem;
+  padding-inline-end: 6.5rem; /* deja libre la zona donde cae la mano */
+}
+
+/* Mezcla de pesos de la referencia: palabra clave gruesa, resto fino */
+.tarjeta__titulo {
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--azul);
+
+  strong { font-weight: 800; }
+}
+
+.tarjeta__sub {
+  font-size: 0.9375rem;
+  color: var(--gris);
+}
+
+.boton-repre {
+  justify-self: start;
+  margin-block-start: 0.35rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--azul);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--azul);
+  cursor: pointer;
+
+  &:hover { background: var(--azul); color: var(--blanco); }
+}
+
+/* Aviso de límites: dentro de la tarjeta, siempre visible arriba del chat */
+.aviso {
+  margin-inline: 1.25rem;
+  padding: 0.65rem 0.85rem;
+  border-inline-start: 3px solid var(--azul);
+  background: var(--nube);
+  font-size: 0.8125rem;
+}
+
+.aviso__titulo { font-weight: 700; }
+.aviso__texto { color: var(--gris); }
+
+.tarjeta__cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem;
+}
+
+/* ---------- Estado vacío ---------- */
 .vacio__titulo {
-  margin: 0 0 0.25rem;
-  font-size: clamp(1.4rem, 5vw, 1.9rem);
-  line-height: 1.15;
-  color: var(--azul-eafit);
-  letter-spacing: -0.02em;
+  margin-block-end: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
-
-.vacio__texto { color: var(--tinta-suave); }
 
 .sugerencias {
   list-style: none;
-  margin: 1rem 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
   gap: 0.5rem;
@@ -200,21 +304,26 @@ p { margin: 0; }
 
 .sugerencia {
   inline-size: 100%;
-  text-align: start;
   font: inherit;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--borde);
-  border-radius: var(--radio);
-  background: var(--fondo);
-  color: var(--azul-eafit);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid #d5dcea;
+  border-radius: var(--radio-burbuja);
+  background: var(--blanco);
+  color: var(--negro);
   cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 
-  &:hover { border-color: var(--azul-accion); }
+  &:hover {
+    border-color: var(--azul);
+    background: var(--nube);
+  }
 }
 
-/* Lo que se ve según el estado: lo decide data-estado en <main> */
-.chat[data-estado="vacio"] .conversacion { display: none; }
-.chat:not([data-estado="vacio"]) .vacio { display: none; }
+.tarjeta[data-estado="vacio"] .conversacion { display: none; }
+.tarjeta:not([data-estado="vacio"]) .vacio { display: none; }
 
 /* ---------- Mensajes ---------- */
 .conversacion {
@@ -224,90 +333,91 @@ p { margin: 0; }
 }
 
 .mensaje {
+  display: grid;
+  gap: 0.3rem;
   max-inline-size: 88%;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radio);
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radio-burbuja);
+  font-size: 0.9375rem;
   animation: aparecer 0.25s ease-out;
 }
 
 .mensaje--usuario {
   align-self: flex-end;
-  background: var(--azul-eafit);
-  color: #fff;
   border-end-end-radius: 4px;
+  background: var(--azul);
+  color: var(--blanco);
 }
 
 .mensaje--asistente {
   align-self: flex-start;
-  background: var(--superficie);
-  box-shadow: var(--sombra);
   border-end-start-radius: 4px;
+  background: var(--nube);
+}
+
+.mensaje__etiqueta {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--azul-texto);
 }
 
 .mensaje--cargando {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: var(--tinta-suave);
+  color: var(--gris);
 }
 
 .mensaje--error {
-  background: var(--error-fondo);
-  border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+  background: #fff4f2;
+
+  .mensaje__etiqueta { color: var(--error); }
 }
 
-.mensaje__titulo {
-  font-weight: 700;
-  color: var(--error);
-}
+.mensaje__titulo { font-weight: 800; }
 
 .mensaje__acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-block-start: 0.75rem;
+  gap: 0.4rem;
+  margin-block-start: 0.35rem;
 }
 
-/* Fuente: siempre debajo de la respuesta, a la vista */
+/* Fuente: separada por una línea fina, siempre a la vista */
 .fuente {
-  margin-block-start: 0.75rem;
-  padding: 0.6rem 0.8rem;
-  border-inline-start: 3px solid var(--cian);
-  background: var(--fondo);
-  border-radius: 6px;
-  font-size: 0.875rem;
+  margin-block-start: 0.35rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid #d5dcea;
+  font-size: 0.8125rem;
 }
 
 .fuente__titulo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 700;
-  color: var(--azul-eafit);
 }
 
-.fuente__detalle { color: var(--tinta-suave); }
+.fuente__detalle { color: var(--gris); }
 
 .etiqueta {
-  display: inline-block;
-  margin-inline-start: 0.35rem;
-  padding: 0 0.45rem;
+  padding: 0.05rem 0.5rem;
   border-radius: 999px;
-  background: var(--azul-eafit);
-  color: #fff;
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  background: var(--negro);
+  color: var(--blanco);
+  font-size: 0.6875rem;
+  font-weight: 700;
 }
 
-/* Puntos de "cargando" */
 .puntos {
   display: inline-flex;
   gap: 4px;
 
   span {
-    inline-size: 6px;
-    block-size: 6px;
+    inline-size: 7px;
+    block-size: 7px;
     border-radius: 50%;
-    background: var(--azul-accion);
+    background: var(--azul);
     animation: latir 1s ease-in-out infinite;
   }
 
@@ -315,25 +425,51 @@ p { margin: 0; }
   span:nth-child(3) { animation-delay: 0.3s; }
 }
 
-/* ---------- Formulario ---------- */
+/* ---------- Botones ---------- */
+.boton {
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+
+  &:active { transform: scale(0.97); }
+}
+
+.boton--azul {
+  background: var(--azul);
+  color: var(--blanco);
+
+  &:hover { background: var(--azul-texto); }
+}
+
+.boton--secundario,
+.boton--chico {
+  background: var(--blanco);
+  color: var(--negro);
+  border-color: #c3cbdc;
+
+  &:hover { border-color: var(--azul); color: var(--azul-texto); }
+}
+
+.boton--chico {
+  font-size: 0.8125rem;
+  padding: 0.35rem 0.8rem;
+}
+
+/* ---------- Campo de pregunta: píldora con botón redondo ---------- */
 .pregunta {
-  position: sticky;
-  inset-block-end: 0;
-  padding-block: 0.75rem;
-  background: var(--fondo);
-}
-
-.pregunta__label {
-  display: block;
-  margin-block-end: 0.35rem;
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--azul-eafit);
-}
-
-.pregunta__fila {
   display: flex;
+  align-items: center;
   gap: 0.5rem;
+  margin: 0 1rem 1rem;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border: 1px solid #c3cbdc;
+  border-radius: 999px;
+
+  &:focus-within { border-color: var(--azul); }
 }
 
 .pregunta__campo {
@@ -341,55 +477,80 @@ p { margin: 0; }
   min-inline-size: 0;
   font: inherit;
   font-size: 1rem; /* 16px: evita el zoom automático en iPhone */
-  padding: 0.65rem 1rem;
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  background: var(--superficie);
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.pregunta__enviar {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--azul);
+  color: var(--blanco);
+  cursor: pointer;
+
+  &:hover { background: var(--azul-texto); }
 }
 
 /* ---------- Pie ---------- */
 .pie {
-  padding: var(--espacio);
-  font-size: 0.85rem;
-  color: var(--tinta-suave);
-  text-align: center;
-  border-block-start: 1px solid var(--borde);
+  inline-size: min(100%, 27.5rem);
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  margin-block-start: 0.5rem;
+  font-size: 0.8125rem;
+}
 
-  a { color: var(--azul-accion); }
-  p + p { margin-block-start: 0.35rem; }
+.pie__enlace {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--cobalto);
+  font-weight: 700;
+  text-decoration: none;
 }
 
 /* ---------- Diálogo: salida a una persona ---------- */
 .dialogo {
-  inline-size: min(92vw, 30rem);
-  padding: 1.25rem;
+  inline-size: min(92vw, 28rem);
+  padding: 1.5rem;
   border: 0;
-  border-radius: var(--radio);
-  box-shadow: 0 20px 60px rgb(36 48 110 / 0.25);
-  color: var(--tinta);
+  color: var(--negro);
 
-  &::backdrop { background: rgb(36 48 110 / 0.45); }
+  &::backdrop { background: rgb(11 69 201 / 0.75); }
 }
 
 .dialogo__titulo {
-  margin: 0 0 0.25rem;
-  color: var(--azul-eafit);
+  margin: 0 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--azul);
 }
 
 .dialogo__resumen {
   margin: 1rem 0;
-  padding: 0.75rem;
-  background: var(--fondo);
-  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  background: var(--nube);
 
-  dt { font-weight: 700; font-size: 0.85rem; color: var(--azul-eafit); }
+  dt {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--azul-texto);
+  }
+
   dd { margin: 0 0 0.5rem; }
 }
 
 .dialogo__label {
   display: block;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
 }
 
 .dialogo__nota {
@@ -397,15 +558,15 @@ p { margin: 0; }
   margin-block-start: 0.35rem;
   font: inherit;
   padding: 0.6rem;
-  border: 1px solid var(--borde);
+  border: 1px solid #c3cbdc;
   border-radius: 8px;
 }
 
 .dialogo__estado {
   min-block-size: 1.5em;
   margin-block: 0.5rem;
-  font-weight: 600;
-  color: var(--azul-eafit);
+  font-weight: 700;
+  color: var(--azul-texto);
 }
 
 .dialogo__acciones {
@@ -421,7 +582,7 @@ p { margin: 0; }
 }
 
 @keyframes latir {
-  50% { opacity: 0.3; transform: scale(0.7); }
+  50% { opacity: 0.3; transform: scale(0.6); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -434,13 +595,26 @@ p { margin: 0; }
   }
 }
 
-/* ---------- Pantallas anchas ---------- */
+/* ---------- Pantallas anchas: la mano crece y sale más ---------- */
 @media (min-width: 48rem) {
-  .encabezado {
-    grid-template-columns: auto 1fr auto;
+  .escena { padding-block: 1.5rem; }
 
-    .boton--persona { grid-column: auto; }
+  .escenario { margin-block-start: 4.5rem; } /* aire para la mano */
+
+  /* En escritorio la mano crece, pero sigue sosteniendo la esquina
+     superior de la tarjeta: completa, sin cortes y sin tapar texto */
+  .mano {
+    inline-size: 17rem;
+    inset-block-start: -4.75rem;
+    inset-inline-end: -5.5rem;
   }
 
-  .sugerencias { grid-template-columns: 1fr 1fr; }
+  .rayitas {
+    inset-block-start: -4.25rem;
+    inset-inline-end: 11.5rem;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+
+    i { inline-size: 5px; }
+  }
 }
