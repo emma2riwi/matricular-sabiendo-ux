@@ -144,7 +144,7 @@ p, h1, h2 { margin: 0; }
   position: absolute;
   z-index: 2;
   inset-block-start: -3.25rem;
-  inset-inline-end: -1rem;
+  inset-inline-end: -0.25rem; /* completa: el puño no se corta en el borde */
   inline-size: 11rem;
   block-size: auto;
   scale: -1 1;
@@ -560,23 +560,19 @@ p, h1, h2 { margin: 0; }
 @media (min-width: 48rem) {
   .escena { padding-block: 1.5rem; }
 
-  .escenario { margin-block-start: 1.5rem; }
+  .escenario { margin-block-start: 4.5rem; } /* aire para la mano */
 
-  /* En escritorio la mano es grande y entra por la izquierda:
-     solo la punta del libro cruza el borde de la tarjeta */
+  /* En escritorio la mano crece, pero sigue sosteniendo la esquina
+     superior de la tarjeta: completa, sin cortes y sin tapar texto */
   .mano {
-    inline-size: 30rem;
-    inset-block-start: 52%;
-    inset-inline-end: auto;
-    inset-inline-start: -29.75rem;
-    scale: 1;
-    rotate: -6deg;
+    inline-size: 17rem;
+    inset-block-start: -4.75rem;
+    inset-inline-end: -5.5rem;
   }
 
   .rayitas {
-    inset-block-start: calc(52% - 3.5rem);
-    inset-inline-end: auto;
-    inset-inline-start: -4.5rem;
+    inset-block-start: -4.25rem;
+    inset-inline-end: 11.5rem;
     inline-size: 2.5rem;
     block-size: 2.5rem;
 
