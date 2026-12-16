@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matricular sabiendo · asistente de los repres</title>
+  <meta name="description" content="Maqueta de un asistente con IA que recomienda materias a partir de reseñas de estudiantes. Propuesta estudiantil, no es un sitio oficial de EAFIT.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/asistente.js"></script>
+</head>
+<body>
+  <header class="encabezado">
+    <img class="encabezado__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="72" height="48">
+    <div class="encabezado__texto">
+      <p class="encabezado__titulo">Matricular sabiendo</p>
+      <p class="encabezado__sub">Administración de Negocios · de estudiantes para estudiantes</p>
+    </div>
+    <button class="boton boton--persona" type="button" commandfor="dialogo-persona" command="show-modal">
+      Hablar con un repre
+    </button>
+  </header>
+
+  <aside class="aviso" aria-labelledby="aviso-titulo">
+    <p id="aviso-titulo" class="aviso__titulo">Soy una IA en prueba y puedo equivocarme.</p>
+    <p class="aviso__texto">
+      Recomiendo con lo que cuentan otros estudiantes, no con el plan de estudios oficial.
+      Revisa siempre la fuente y, si es algo importante para ti, habla con un repre.
+    </p>
+  </aside>
+
+  <main class="chat" id="chat" data-estado="vacio">
+    <nav class="estados" aria-label="Ver cada estado de la maqueta">
+      <p class="estados__titulo">Ver estado</p>
+      <div class="estados__botones">
+        <button type="button" data-ver="vacio" aria-pressed="true">Vacío</button>
+        <button type="button" data-ver="cargando" aria-pressed="false">Cargando</button>
+        <button type="button" data-ver="respuesta" aria-pressed="false">Respuesta</button>
+        <button type="button" data-ver="error" aria-pressed="false">Error</button>
+      </div>
+    </nav>
+
+    <section class="vacio" aria-labelledby="vacio-titulo">
+      <h1 id="vacio-titulo" class="vacio__titulo">¿Qué vas a matricular?</h1>
+      <p class="vacio__texto">Pregúntame por una materia o electiva y te cuento qué dicen quienes ya la vieron.</p>
+      <ul class="sugerencias" aria-label="Preguntas de ejemplo">
+        <li><button type="button" class="sugerencia" data-pregunta="¿Qué electiva me recomiendan para tercer semestre?">¿Qué electiva me recomiendan para tercer semestre?</button></li>
+        <li><button type="button" class="sugerencia" data-pregunta="¿Qué tan pesada es Finanzas II?">¿Qué tan pesada es Finanzas II?</button></li>
+        <li><button type="button" class="sugerencia" data-pregunta="¿Puedo ver Microeconomía y Estadística juntas?">¿Puedo ver Microeconomía y Estadística juntas?</button></li>
+        <li><button type="button" class="sugerencia" data-pregunta="Perdí una materia y me siento mal, ¿qué hago?">Perdí una materia y me siento mal, ¿qué hago?</button></li>
+      </ul>
+    </section>
+
+    <section class="conversacion" id="conversacion" role="log" aria-label="Conversación" aria-live="polite"></section>
+
+    <form class="pregunta" id="form-pregunta">
+      <label class="pregunta__label" for="campo-pregunta">Tu pregunta</label>
+      <div class="pregunta__fila">
+        <input class="pregunta__campo" id="campo-pregunta" name="pregunta" type="text" autocomplete="off" required
+               placeholder="Ej.: ¿Qué tan pesada es Finanzas II?">
+        <button class="boton boton--enviar" type="submit">Preguntar</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <p>Propuesta estudiantil de los repres de Administración de Negocios. <strong>No es un sitio oficial de la Universidad EAFIT.</strong> Las reseñas son datos de ejemplo.</p>
+    <p><a href="flujo.html">Ver el flujo de interacción</a></p>
+  </footer>
+
+  <dialog class="dialogo" id="dialogo-persona" aria-labelledby="dialogo-titulo" closedby="any">
+    <h2 id="dialogo-titulo" class="dialogo__titulo">Hablar con un repre</h2>
+    <p>Esto es lo que le voy a enviar. Nada sale sin que lo apruebes.</p>
+    <dl class="dialogo__resumen">
+      <dt>Tu pregunta</dt>
+      <dd id="resumen-pregunta">Todavía no has preguntado nada.</dd>
+      <dt>Lo que te respondí</dt>
+      <dd id="resumen-respuesta">—</dd>
+    </dl>
+    <label class="dialogo__label" for="nota-repre">¿Quieres agregar algo? (opcional)</label>
+    <textarea class="dialogo__nota" id="nota-repre" rows="3"></textarea>
+    <p class="dialogo__estado" id="dialogo-estado" role="status"></p>
+    <div class="dialogo__acciones">
+      <button class="boton boton--secundario" type="button" commandfor="dialogo-persona" command="close">Cancelar</button>
+      <button class="boton boton--persona" type="button" id="enviar-repre">Sí, enviar al repre</button>
+    </div>
+  </dialog>
+
+  <template id="tpl-usuario">
+    <article class="mensaje mensaje--usuario">
+      <p class="mensaje__texto"></p>
+    </article>
+  </template>
+
+  <template id="tpl-cargando">
+    <article class="mensaje mensaje--asistente mensaje--cargando" aria-busy="true">
+      <p class="mensaje__texto">Buscando reseñas de estudiantes…</p>
+      <span class="puntos" aria-hidden="true"><span></span><span></span><span></span></span>
+    </article>
+  </template>
+
+  <template id="tpl-respuesta">
+    <article class="mensaje mensaje--asistente">
+      <p class="mensaje__texto"></p>
+      <aside class="fuente" aria-label="Fuente de la respuesta">
+        <p class="fuente__titulo">Fuente <span class="etiqueta">Dato de ejemplo</span></p>
+        <p class="fuente__detalle"></p>
+      </aside>
+      <div class="mensaje__acciones">
+        <button type="button" class="boton boton--chico" data-accion="util">Me sirvió</button>
+        <button type="button" class="boton boton--chico" data-accion="persona">Prefiero hablar con un repre</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-error">
+    <article class="mensaje mensaje--asistente mensaje--error" role="alert">
+      <p class="mensaje__titulo"></p>
+      <p class="mensaje__texto"></p>
+      <div class="mensaje__acciones">
+        <button type="button" class="boton boton--chico" data-accion="reintentar">Reintentar</button>
+        <button type="button" class="boton boton--chico" data-accion="persona">Hablar con un repre</button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
