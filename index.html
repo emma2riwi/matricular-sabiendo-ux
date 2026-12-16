@@ -92,6 +92,31 @@
       <dt>Lo que te respondí</dt>
       <dd id="resumen-respuesta">—</dd>
     </dl>
+    <!-- Canal de contacto: al elegir uno se abre solo el campo de ese canal -->
+    <fieldset class="contacto">
+      <legend class="dialogo__label">¿Cómo quieres que te contacte el repre?</legend>
+      <div class="contacto__opciones">
+        <label class="contacto__opcion"><input type="radio" name="canal" value="whatsapp"> WhatsApp</label>
+        <label class="contacto__opcion"><input type="radio" name="canal" value="correo"> Correo EAFIT</label>
+        <label class="contacto__opcion"><input type="radio" name="canal" value="persona"> En persona</label>
+      </div>
+      <div class="contacto__campo" data-canal="whatsapp">
+        <label class="dialogo__label" for="dato-whatsapp">Tu número de WhatsApp</label>
+        <input class="dialogo__nota" id="dato-whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="300 123 4567">
+      </div>
+      <div class="contacto__campo" data-canal="correo">
+        <label class="dialogo__label" for="dato-correo">Tu correo institucional</label>
+        <input class="dialogo__nota" id="dato-correo" type="email" autocomplete="email" placeholder="usuario@eafit.edu.co">
+      </div>
+      <div class="contacto__campo" data-canal="persona">
+        <label class="dialogo__label" for="dato-persona">¿Cuándo puedes pasar?</label>
+        <select class="dialogo__nota" id="dato-persona">
+          <option>Lunes a jueves, 12:00 m. a 1:00 p. m.</option>
+          <option>Viernes, 10:00 a 11:00 a. m.</option>
+        </select>
+        <p class="contacto__ayuda">Bloque 26, oficina de representantes (dato de ejemplo).</p>
+      </div>
+    </fieldset>
     <label class="dialogo__label" for="nota-repre">¿Quieres agregar algo? (opcional)</label>
     <textarea class="dialogo__nota" id="nota-repre" rows="3"></textarea>
     <p class="dialogo__estado" id="dialogo-estado" role="status"></p>

@@ -563,6 +563,7 @@ p, h1, h2 { margin: 0; }
 /* ---------- Diálogo: salida a una persona ---------- */
 .dialogo {
   inline-size: min(92vw, 28rem);
+  max-block-size: 92dvh; /* si no cabe, se desplaza el diálogo, no la página */
   padding: 1.5rem;
   border: 0;
   color: var(--negro);
@@ -605,6 +606,47 @@ p, h1, h2 { margin: 0; }
   padding: 0.6rem;
   border: 1px solid #c3cbdc;
   border-radius: 8px;
+}
+
+/* Canal de contacto: el campo de cada canal solo aparece si ese canal está marcado */
+.contacto {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.contacto__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-block: 0.4rem 0.75rem;
+}
+
+.contacto__opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #c3cbdc;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  & input { accent-color: var(--azul); margin: 0; }
+  &:has(:checked) { border-color: var(--azul); background: #eaf0ff; color: var(--azul-texto); }
+}
+
+.contacto__campo { display: none; }
+
+.contacto:has([value="whatsapp"]:checked) [data-canal="whatsapp"],
+.contacto:has([value="correo"]:checked) [data-canal="correo"],
+.contacto:has([value="persona"]:checked) [data-canal="persona"] { display: block; }
+
+.contacto__ayuda {
+  margin: 0.35rem 0 0;
+  font-size: 0.8125rem;
+  color: #4a5368;
 }
 
 .dialogo__estado {
