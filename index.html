@@ -7,31 +7,19 @@
   <meta name="description" content="Maqueta de un asistente con IA que recomienda materias a partir de reseñas de estudiantes. Propuesta estudiantil, no es un sitio oficial de EAFIT.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
   <script src="js/asistente.js" defer></script>
 </head>
 <body>
-  <header class="encabezado">
-    <img class="encabezado__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="72" height="48">
-    <p class="encabezado__sub micro">Administración de Negocios<br>Repres · propuesta estudiantil</p>
-    <button class="boton boton--persona" type="button" commandfor="dialogo-persona" command="show-modal">
-      Hablar con un repre
-    </button>
-  </header>
+  <div class="escena">
+    <header class="barra">
+      <img class="barra__logo" src="img/logo-eafit.svg" alt="Universidad EAFIT" width="72" height="48">
+      <p class="barra__texto">Repres · Administración de Negocios</p>
+    </header>
 
-  <aside class="aviso" aria-labelledby="aviso-titulo">
-    <p class="micro">Aviso de límites</p>
-    <p id="aviso-titulo" class="aviso__titulo">Soy una IA en prueba y puedo equivocarme.</p>
-    <p class="aviso__texto">
-      Recomiendo con lo que cuentan otros estudiantes, no con el plan de estudios oficial.
-      Revisa siempre la fuente y, si es algo importante para ti, habla con un repre.
-    </p>
-  </aside>
-
-  <main class="chat" id="chat" data-estado="vacio">
     <nav class="estados" aria-label="Ver cada estado de la maqueta">
-      <p class="estados__titulo">Ver estado</p>
+      <p class="estados__titulo">Maqueta · ver estado</p>
       <div class="estados__botones">
         <button type="button" data-ver="vacio" aria-pressed="true">Vacío</button>
         <button type="button" data-ver="cargando" aria-pressed="false">Cargando</button>
@@ -40,48 +28,55 @@
       </div>
     </nav>
 
-    <section class="vacio" aria-labelledby="vacio-titulo">
-      <div class="vacio__hero">
-        <p class="micro">Asistente de recomendación de materias</p>
-        <h1 id="vacio-titulo" class="vacio__titulo">Matricula<br>sabiendo.</h1>
-        <ul class="pildoras" aria-hidden="true">
-          <li>Electivas</li>
-          <li>Carga real</li>
-          <li>Reseñas de estudiantes</li>
-        </ul>
-        <figure class="vacio__foto">
-          <img src="img/campus-eafit.webp" alt="" width="1280" height="765">
-          <figcaption class="micro">Foto: Universidad EAFIT</figcaption>
-        </figure>
-      </div>
-      <div class="vacio__tarjeta">
-        <p class="micro">Empieza por aquí</p>
-        <p class="vacio__texto">Pregúntame por una materia o electiva y te cuento qué dicen quienes ya la vieron.</p>
-        <ul class="sugerencias" aria-label="Preguntas de ejemplo">
-          <li><button type="button" class="sugerencia" data-pregunta="¿Qué electiva me recomiendan para tercer semestre?">¿Qué electiva me recomiendan para tercer semestre?</button></li>
-          <li><button type="button" class="sugerencia" data-pregunta="¿Qué tan pesada es Finanzas II?">¿Qué tan pesada es Finanzas II?</button></li>
-          <li><button type="button" class="sugerencia" data-pregunta="¿Puedo ver Microeconomía y Estadística juntas?">¿Puedo ver Microeconomía y Estadística juntas?</button></li>
-          <li><button type="button" class="sugerencia" data-pregunta="Perdí una materia y me siento mal, ¿qué hago?">Perdí una materia y me siento mal, ¿qué hago?</button></li>
-        </ul>
-      </div>
-    </section>
+    <div class="escenario">
+      <!-- Recorte decorativo que rompe el borde de la tarjeta, como en las referencias -->
+      <img class="mano" src="img/mano-libro.webp" alt="" width="853" height="326">
+      <span class="rayitas" aria-hidden="true"><i></i><i></i><i></i></span>
 
-    <section class="conversacion" id="conversacion" role="log" aria-label="Conversación" aria-live="polite"></section>
+      <main class="tarjeta" id="chat" data-estado="vacio">
+        <header class="tarjeta__cabeza">
+          <h1 class="tarjeta__titulo"><strong>Matricula</strong> sabiendo</h1>
+          <p class="tarjeta__sub">Te cuento qué dicen quienes ya vieron la materia.</p>
+          <button class="boton-repre" type="button" commandfor="dialogo-persona" command="show-modal">
+            Hablar con un repre
+          </button>
+        </header>
 
-    <form class="pregunta" id="form-pregunta">
-      <label class="pregunta__label" for="campo-pregunta">Tu pregunta</label>
-      <div class="pregunta__fila">
-        <input class="pregunta__campo" id="campo-pregunta" name="pregunta" type="text" autocomplete="off" required
-               placeholder="Ej.: ¿Cómo es Finanzas II?">
-        <button class="boton boton--enviar" type="submit">Preguntar</button>
-      </div>
-    </form>
-  </main>
+        <aside class="aviso" aria-labelledby="aviso-titulo">
+          <p id="aviso-titulo" class="aviso__titulo">Soy una IA en prueba y puedo equivocarme.</p>
+          <p class="aviso__texto">Recomiendo con reseñas de estudiantes, no con el plan oficial. Revisa la fuente y, si es importante, habla con un repre.</p>
+        </aside>
 
-  <footer class="pie">
-    <p>Propuesta estudiantil de los repres de Administración de Negocios. <strong>No es un sitio oficial de la Universidad EAFIT.</strong> Las reseñas son datos de ejemplo.</p>
-    <p><a href="flujo.html">Ver el flujo de interacción</a></p>
-  </footer>
+        <div class="tarjeta__cuerpo">
+          <section class="vacio" aria-labelledby="vacio-titulo">
+            <h2 id="vacio-titulo" class="vacio__titulo">¿Qué vas a matricular?</h2>
+            <ul class="sugerencias" aria-label="Preguntas de ejemplo">
+              <li><button type="button" class="sugerencia" data-pregunta="¿Qué electiva me recomiendan para tercer semestre?">¿Qué electiva me recomiendan para tercer semestre?</button></li>
+              <li><button type="button" class="sugerencia" data-pregunta="¿Qué tan pesada es Finanzas II?">¿Qué tan pesada es Finanzas II?</button></li>
+              <li><button type="button" class="sugerencia" data-pregunta="¿Puedo ver Microeconomía y Estadística juntas?">¿Puedo ver Microeconomía y Estadística juntas?</button></li>
+              <li><button type="button" class="sugerencia" data-pregunta="Perdí una materia y me siento mal, ¿qué hago?">Perdí una materia y me siento mal, ¿qué hago?</button></li>
+            </ul>
+          </section>
+
+          <section class="conversacion" id="conversacion" role="log" aria-label="Conversación" aria-live="polite"></section>
+        </div>
+
+        <form class="pregunta" id="form-pregunta">
+          <label class="solo-lector" for="campo-pregunta">Tu pregunta</label>
+          <input class="pregunta__campo" id="campo-pregunta" name="pregunta" type="text" autocomplete="off" required
+                 placeholder="Escribe tu pregunta">
+          <button class="pregunta__enviar" type="submit" aria-label="Preguntar">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+      </main>
+    </div>
+
+    <footer class="pie">
+      <a class="pie__enlace" href="flujo.html">Ver el flujo de interacción →</a>
+      <p>Propuesta estudiantil, <strong>no es un sitio oficial de la Universidad EAFIT</strong>. Las reseñas son datos de ejemplo. Ilustración: rawpixel (CC0).</p>
+    </footer>
+  </div>
 
   <dialog class="dialogo" id="dialogo-persona" aria-labelledby="dialogo-titulo" closedby="any">
     <h2 id="dialogo-titulo" class="dialogo__titulo">Hablar con un repre</h2>
@@ -97,13 +92,12 @@
     <p class="dialogo__estado" id="dialogo-estado" role="status"></p>
     <div class="dialogo__acciones">
       <button class="boton boton--secundario" type="button" commandfor="dialogo-persona" command="close">Cancelar</button>
-      <button class="boton boton--persona" type="button" id="enviar-repre">Sí, enviar al repre</button>
+      <button class="boton boton--azul" type="button" id="enviar-repre">Sí, enviar al repre</button>
     </div>
   </dialog>
 
   <template id="tpl-usuario">
     <article class="mensaje mensaje--usuario">
-      <p class="micro">Tu pregunta</p>
       <p class="mensaje__texto"></p>
     </article>
   </template>
@@ -117,7 +111,7 @@
 
   <template id="tpl-respuesta">
     <article class="mensaje mensaje--asistente">
-      <p class="micro">Lo que dicen los estudiantes</p>
+      <p class="mensaje__etiqueta">Lo que dicen los estudiantes</p>
       <p class="mensaje__texto"></p>
       <aside class="fuente" aria-label="Fuente de la respuesta">
         <p class="fuente__titulo">Fuente <span class="etiqueta">Dato de ejemplo</span></p>
@@ -132,7 +126,7 @@
 
   <template id="tpl-error">
     <article class="mensaje mensaje--asistente mensaje--error" role="alert">
-      <p class="micro">Respuesta honesta</p>
+      <p class="mensaje__etiqueta">Respuesta honesta</p>
       <p class="mensaje__titulo"></p>
       <p class="mensaje__texto"></p>
       <div class="mensaje__acciones">
