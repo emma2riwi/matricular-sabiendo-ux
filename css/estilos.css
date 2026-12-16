@@ -153,16 +153,9 @@ p, h1, h2 { margin: 0; }
   gap: 0.35rem;
 }
 
-/* En celular el rótulo se oculta a la vista (no al lector) para ganar alto */
+/* El rótulo se ve siempre: sin él, los botones parecen parte de la app */
 .estados__titulo {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -696,7 +689,7 @@ p, h1, h2 { margin: 0; }
   }
 
   .tarjeta__titulo { font-size: 1.75rem; }
-  .estados__titulo { position: static; inline-size: auto; block-size: auto; clip-path: none; }
+  .estados__titulo { font-size: 0.75rem; }
   .vacio__titulo { margin-block-end: 0.75rem; font-size: 1.125rem; }
   .sugerencia { font-size: 0.9375rem; padding: 0.6rem 0.9rem; }
   .tarjeta__cuerpo { padding: 1.25rem; }
