@@ -47,7 +47,11 @@ const ESCENARIOS = {
 };
 
 // Palabras que hacen que el asistente no responda y derive a una persona.
-const TEMAS_DELICADOS = ['perdí', 'perdi', 'me siento', 'ansiedad', 'salud', 'nota', 'retiro', 'beca'];
+// Se quitaron «nota» y «beca»: son preguntas académicas normales, no temas delicados.
+const TEMAS_DELICADOS = [
+  'perdí', 'perdi', 'me fue mal', 'me siento', 'ansiedad', 'ansios',
+  'estrés', 'estres', 'salud', 'retiro',
+];
 
 const chat = document.querySelector('#chat');
 const conversacion = document.querySelector('#conversacion');
