@@ -35,7 +35,7 @@ const ESCENARIOS = {
   delicado: {
     tipo: 'error',
     titulo: 'Esto es mejor hablarlo con una persona',
-    texto: 'Perder una materia pasa y tiene salida. No te voy a dar una recomendación automática sobre esto: te paso con un repre, y si te sientes mal, el área de bienestar de la universidad te puede acompañar.',
+    texto: 'Lo que estás viviendo importa y tiene salida. No te voy a dar una recomendación automática sobre esto: te paso con un repre, y si te sientes mal, el área de bienestar de la universidad te puede acompañar.',
     reintentar: false,
   },
   fueraDeAlcance: {
