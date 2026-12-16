@@ -154,8 +154,26 @@ function prepararSalidaPersona() {
   estadoDialogo.textContent = '';
 }
 
+const canales = {
+  whatsapp: { campo: '#dato-whatsapp', falta: 'Escribe tu número de WhatsApp.', listo: 'Un repre te escribe por WhatsApp' },
+  correo: { campo: '#dato-correo', falta: 'Escribe tu correo institucional.', listo: 'Un repre te escribe a tu correo EAFIT' },
+  persona: { campo: '#dato-persona', falta: 'Elige un horario.', listo: 'Te esperamos en la oficina de representantes' },
+};
+
 function enviarARepre() {
-  estadoDialogo.textContent = 'Enviado. Un repre te escribe por el chat de la carrera. (Maqueta: no se envía nada de verdad.)';
+  const elegido = dialogo.querySelector('[name="canal"]:checked');
+  if (!elegido) {
+    estadoDialogo.textContent = 'Elige cómo quieres que te contacten.';
+    return;
+  }
+  const canal = canales[elegido.value];
+  const campo = dialogo.querySelector(canal.campo);
+  if (!campo.value.trim() || !campo.checkValidity()) {
+    estadoDialogo.textContent = canal.falta;
+    campo.focus();
+    return;
+  }
+  estadoDialogo.textContent = `Enviado. ${canal.listo}. (Maqueta: no se envía nada de verdad.)`;
 }
 
 // ---------- Eventos ----------
@@ -201,3 +219,8 @@ dialogo.addEventListener('toggle', (evento) => {
 });
 
 document.querySelector('#enviar-repre').addEventListener('click', enviarARepre);
+
+// Al cambiar de canal se borra el aviso del canal anterior
+dialogo.querySelector('.contacto').addEventListener('change', () => {
+  estadoDialogo.textContent = '';
+});
