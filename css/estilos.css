@@ -72,9 +72,9 @@ p, h1, h2 { margin: 0; }
 /* ---------- Escena: todo centrado ---------- */
 .escena {
   overflow-x: clip; /* la mano puede salir del borde sin crear scroll lateral */
-  /* Todo cabe en una pantalla: la fila del chat toma el alto que sobra
-     y lo único que se desplaza es la conversación dentro de la tarjeta */
-  block-size: 100dvh;
+  /* En celular la página se desplaza para que el chat tenga alto de sobra;
+     desde tablet todo cabe en una pantalla (ver @media 48rem) */
+  min-block-size: 100dvh;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
   justify-items: center;
@@ -313,7 +313,7 @@ p, h1, h2 { margin: 0; }
 
 .tarjeta__cuerpo {
   flex: 1;
-  min-block-size: 0;
+  min-block-size: min(60dvh, 26rem); /* en celular la respuesta se lee completa */
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1rem;
@@ -678,6 +678,13 @@ p, h1, h2 { margin: 0; }
 /* ---------- Pantallas anchas: la mano crece y sale más ---------- */
 @media (min-width: 48rem) {
   .escena { padding-block: 1rem; }
+
+  /* En pantallas altas todo cabe en una: la fila del chat toma el alto que sobra
+     y lo único que se desplaza es la conversación dentro de la tarjeta */
+  @media (min-height: 56rem) {
+    .escena { block-size: 100dvh; }
+    .tarjeta__cuerpo { min-block-size: 0; }
+  }
 
   .escenario { margin-block-start: 3.75rem; } /* aire para la mano */
 

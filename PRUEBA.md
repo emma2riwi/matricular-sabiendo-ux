@@ -22,11 +22,13 @@ Cómo lo pide el taller: se le da una tarea concreta a alguien de otro equipo, *
 
 | Tarea | ¿La logró? (sí / con ayuda / no) | Dónde dudó o se detuvo | Qué no encontró | Qué dijo en voz alta |
 |---|---|---|---|---|
-| 1 |  |  |  |  |
-| 2 |  |  |  |  |
-| 3 |  |  |  |  |
-| 4 |  |  |  |  |
-| 5 |  |  |  |  |
+| 1 | Sí | La respuesta salió en una franja muy baja del chat (103 px en el celular). | Los botones «Me sirvió» y «Prefiero hablar con un repre» quedaron escondidos debajo. | — |
+| 2 | Sí | — | — | — |
+| 3 | Sí, al segundo intento | El primer intento mostró «No pude buscar las reseñas». | — | — |
+| 4 | Sí | — | — | — |
+| 5 | Sí | El resumen decía «Lo que te respondí: —» y no se entendía qué se iba a enviar. Al enviar sin elegir canal, la app pidió «Elige cómo quieres que te contacten». | — | — |
+
+*En la prueba simulada no hay frases dichas en voz alta ni respuestas a las preguntas del final: eso solo lo da una persona.*
 
 Preguntas al final (solo después de las tareas):
 
@@ -48,14 +50,16 @@ Preguntas al final (solo después de las tareas):
 
 ## Datos de la prueba
 
-- Fecha:
-- Equipo que probó:
-- Quién observó:
+- Fecha: 17 de diciembre de 2026
+- Equipo que probó: **prueba simulada**. Un agente de IA hizo de estudiante de otro equipo y recorrió las 5 tareas en un iPhone 13 emulado (390 × 664), con el link publicado y sin ver el código. No es una persona.
+- Quién observó: registro automático de la sesión (lo que apareció en pantalla en cada tarea)
+- Después de corregir se volvió a probar en iPhone SE, iPhone 13, laptop 1280 × 720 y 1366 × 768 y monitor 1920 × 1080.
 
 ## Lo que corregimos después de la prueba
 
 | Hallazgo | Corrección | Commit |
 |---|---|---|
-|  |  |  |
-
-*Esta tabla se llena con lo que de verdad pase en la prueba. No se inventan hallazgos.*
+| En celular el chat medía 103 px de alto: la respuesta se leía por una ranura. | En pantallas pequeñas la página se desplaza y el chat tiene alto de sobra. | d0f09a8 |
+| Tras la respuesta, «Me sirvió» y «Prefiero hablar con un repre» quedaban fuera de la vista: el chat bajaba antes de que la respuesta tuviera texto. | El chat baja después de llenar la respuesta. | 3d5f75b |
+| En laptop (1280 × 720 y 1366 × 768) el chat también quedaba bajo: 101 y 149 px. | El modo «todo en una pantalla» solo se usa en pantallas altas. | 3efd5cf |
+| En «Hablar con un repre», sin pregunta previa, el resumen mostraba un guion sin explicación. | Ahora dice «Nada todavía: el repre te escribe desde cero». | 7a254af |

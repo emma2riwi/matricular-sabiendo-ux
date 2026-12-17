@@ -86,7 +86,8 @@ function cambiarEstado(estado) {
 function agregarMensaje(idPlantilla) {
   const mensaje = document.querySelector(idPlantilla).content.firstElementChild.cloneNode(true);
   conversacion.append(mensaje);
-  mensaje.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  // Se desplaza en el siguiente cuadro, cuando quien llama ya llenó el texto
+  requestAnimationFrame(() => mensaje.scrollIntoView({ block: 'end', behavior: 'smooth' }));
   return mensaje;
 }
 
@@ -154,7 +155,7 @@ function verEstado(estado) {
 /** Llena el resumen del diálogo para que la persona apruebe lo que se envía. */
 function prepararSalidaPersona() {
   document.querySelector('#resumen-pregunta').textContent = historial.pregunta || 'Todavía no has preguntado nada.';
-  document.querySelector('#resumen-respuesta').textContent = historial.respuesta || '—';
+  document.querySelector('#resumen-respuesta').textContent = historial.respuesta || 'Nada todavía: el repre te escribe desde cero.';
   estadoDialogo.textContent = '';
 }
 
