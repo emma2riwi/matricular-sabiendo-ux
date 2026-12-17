@@ -677,11 +677,14 @@ p, h1, h2 { margin: 0; }
 
 /* ---------- Pantallas anchas: la mano crece y sale más ---------- */
 @media (min-width: 48rem) {
-  /* Todo cabe en una pantalla: la fila del chat toma el alto que sobra
-     y lo único que se desplaza es la conversación dentro de la tarjeta */
-  .escena { block-size: 100dvh; padding-block: 1rem; }
+  .escena { padding-block: 1rem; }
 
-  .tarjeta__cuerpo { min-block-size: 0; }
+  /* En pantallas altas todo cabe en una: la fila del chat toma el alto que sobra
+     y lo único que se desplaza es la conversación dentro de la tarjeta */
+  @media (min-height: 56rem) {
+    .escena { block-size: 100dvh; }
+    .tarjeta__cuerpo { min-block-size: 0; }
+  }
 
   .escenario { margin-block-start: 3.75rem; } /* aire para la mano */
 
