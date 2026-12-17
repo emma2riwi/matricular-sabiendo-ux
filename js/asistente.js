@@ -86,7 +86,8 @@ function cambiarEstado(estado) {
 function agregarMensaje(idPlantilla) {
   const mensaje = document.querySelector(idPlantilla).content.firstElementChild.cloneNode(true);
   conversacion.append(mensaje);
-  mensaje.scrollIntoView({ block: 'end', behavior: 'smooth' });
+  // Se desplaza en el siguiente cuadro, cuando quien llama ya llenó el texto
+  requestAnimationFrame(() => mensaje.scrollIntoView({ block: 'end', behavior: 'smooth' }));
   return mensaje;
 }
 
