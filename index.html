@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800;900&display=swap">
   <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/reglas.js" defer></script>
   <script src="js/asistente.js" defer></script>
 </head>
 <body>
@@ -52,6 +53,13 @@
           <p class="aviso__texto"><strong>No matriculo por ti, no veo tu historial académico y no reemplazo al plan oficial ni a un consejero.</strong> Recomiendo con reseñas de estudiantes: revisa la fuente y, si es importante, habla con un repre.</p>
         </aside>
 
+        <details class="memoria" id="memoria">
+          <summary class="memoria__titulo">Lo que sé de ti</summary>
+          <label class="memoria__permiso"><input type="checkbox" id="permiso-memoria"> Recordar mi semestre y las materias que mencione, solo en esta sesión, para proponerme rutas</label>
+          <p class="memoria__datos" id="memoria-datos">Nada. No guardo nada sin tu permiso.</p>
+          <button type="button" class="boton boton--chico" id="olvidar">Olvidar</button>
+        </details>
+
         <div class="tarjeta__cuerpo">
           <section class="vacio" aria-labelledby="vacio-titulo">
             <h2 id="vacio-titulo" class="vacio__titulo">¿Qué vas a matricular?</h2>
@@ -91,6 +99,8 @@
       <dd id="resumen-pregunta">Todavía no has preguntado nada.</dd>
       <dt>Lo que te respondí</dt>
       <dd id="resumen-respuesta">Nada todavía: el repre te escribe desde cero.</dd>
+      <dt>Lo que sé de ti</dt>
+      <dd id="resumen-contexto">Nada: no me diste permiso de recordar.</dd>
     </dl>
     <!-- Canal de contacto: al elegir uno se abre solo el campo de ese canal -->
     <fieldset class="contacto">
@@ -129,6 +139,7 @@
   <template id="tpl-usuario">
     <article class="mensaje mensaje--usuario">
       <p class="mensaje__texto"></p>
+      <p class="mensaje__nota" hidden></p>
     </article>
   </template>
 
@@ -146,10 +157,13 @@
       <aside class="fuente" aria-label="Fuente de la respuesta">
         <p class="fuente__titulo">Fuente <span class="etiqueta">Dato de ejemplo</span></p>
         <p class="fuente__detalle"></p>
+        <p class="fuente__motivo"></p>
+        <p class="fuente__ia">Respuesta generada con IA. Puede equivocarse.</p>
       </aside>
       <div class="mensaje__acciones">
         <button type="button" class="boton boton--chico" data-accion="util">Me sirvió</button>
         <button type="button" class="boton boton--chico" data-accion="persona">Prefiero hablar con un repre</button>
+        <button type="button" class="boton boton--chico" data-accion="injusta">Me parece injusta</button>
       </div>
     </article>
   </template>
@@ -159,6 +173,10 @@
       <p class="mensaje__etiqueta">Respuesta honesta</p>
       <p class="mensaje__titulo"></p>
       <p class="mensaje__texto"></p>
+      <aside class="fuente" aria-label="Por qué respondo así">
+        <p class="fuente__motivo"></p>
+        <p class="fuente__ia">Respuesta generada con IA. Puede equivocarse.</p>
+      </aside>
       <div class="mensaje__acciones">
         <button type="button" class="boton boton--chico" data-accion="reintentar">Reintentar</button>
         <button type="button" class="boton boton--chico" data-accion="persona">Hablar con un repre</button>

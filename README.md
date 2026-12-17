@@ -17,6 +17,12 @@ Evidencia de la **Semana 1 de IA · Trayecto 2** (Riwi): taller de experiencia d
 | Flujo de interacción | `flujo.html` |
 | Lo que se corrigió tras probar con otro equipo | `PRUEBA.md` |
 
+## Semana 2 · IA responsable
+
+Las decisiones de uso responsable (dato privado, respuesta sesgada, recomendación de alto impacto y cuatro riesgos más) están en **`DECISIONES.md`**. Cada una dice qué hace el asistente, en qué momento, cómo se comprueba y dónde vive en el código.
+
+Para comprobarlas todas: `node pruebas.js` (✓/✗ por regla). Las reglas viven en `js/reglas.js`.
+
 ## Cómo abrirla
 
 Abrir `index.html` en el navegador. No necesita instalar nada ni conexión a un modelo: primero se valida la experiencia y después se integra la IA.
@@ -28,6 +34,9 @@ index.html      la maqueta (HTML semántico)
 flujo.html      el flujo de interacción paso a paso
 css/estilos.css estilos, mobile-first
 js/asistente.js simula las respuestas para recorrer los estados
+js/reglas.js    reglas de IA responsable (las usa la página y pruebas.js)
+pruebas.js      pruebas de las decisiones: node pruebas.js
+DECISIONES.md   decisiones de uso responsable (Semana 2)
 img/            logo de EAFIT (Wikimedia Commons, manual de identidad)
 PRUEBA.md       guía y resultados de la prueba con otro equipo
 ```

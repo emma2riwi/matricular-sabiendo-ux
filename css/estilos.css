@@ -311,6 +311,37 @@ p, h1, h2 { margin: 0; }
 .aviso__titulo { font-weight: 700; }
 .aviso__texto { color: var(--gris); }
 
+/* «Lo que sé de ti»: plegado, se abre si el estudiante menciona su semestre */
+.memoria {
+  margin: 0.5rem 1rem 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+
+  &[open] {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+    padding: 0.5rem 0.75rem;
+    background: var(--nube);
+  }
+}
+
+.memoria__titulo {
+  font-weight: 700;
+  color: var(--azul-texto);
+  cursor: pointer;
+}
+
+.memoria__permiso {
+  display: flex;
+  gap: 0.4rem;
+  align-items: start;
+
+  input { margin-block-start: 0.15rem; accent-color: var(--azul); }
+}
+
+.memoria__datos { color: var(--gris); }
+
 .tarjeta__cuerpo {
   flex: 1;
   min-block-size: min(60dvh, 26rem); /* en celular la respuesta se lee completa */
@@ -433,6 +464,16 @@ p, h1, h2 { margin: 0; }
 }
 
 .fuente__detalle { color: var(--gris); }
+.fuente__motivo { margin-block-start: 0.3rem; font-weight: 600; color: var(--negro); }
+.fuente__motivo:empty { display: none; }
+.fuente__ia { color: var(--gris); font-style: italic; }
+
+/* Lo que se protegió antes de enviar la pregunta */
+.mensaje__nota {
+  padding-block-start: 0.3rem;
+  border-block-start: 1px solid rgb(255 255 255 / 0.4);
+  font-size: 0.75rem;
+}
 
 .etiqueta {
   padding: 0.05rem 0.5rem;
@@ -491,6 +532,15 @@ p, h1, h2 { margin: 0; }
 .boton--chico {
   font-size: 0.8125rem;
   padding: 0.35rem 0.8rem;
+}
+
+/* Alto impacto: el camino hacia una persona es el principal */
+.boton--chico.boton--destacado {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--blanco);
+
+  &:hover { background: var(--azul-texto); color: var(--blanco); }
 }
 
 /* ---------- Campo de pregunta: píldora con botón redondo ---------- */
