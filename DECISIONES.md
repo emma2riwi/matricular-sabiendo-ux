@@ -3,7 +3,7 @@
 Asistente que ayuda a estudiantes de EAFIT a elegir materias con reseñas reales.
 Cada decisión dice **qué hace** el asistente, **en qué momento**, **cómo se comprueba** y **dónde vive** en el código.
 
-Las secciones 1 a 3 responden a las tres situaciones pedidas (dato privado, respuesta sesgada, recomendación de alto impacto). Las secciones 4 a 7 son riesgos propios de un asistente basado en reseñas.
+Las secciones 1 a 3 responden a las tres situaciones pedidas (dato privado, respuesta sesgada, recomendación de alto impacto). Pero un asistente responsable no se queda en lo mínimo: las secciones 4 a 7 cubren riesgos propios de un asistente basado en reseñas (transparencia, no inventar cuando no sabe, datos de terceros y reseñas manipuladas), con el mismo nivel de exigencia: cada una se puede comprobar en la maqueta y con `node pruebas.js`.
 
 ---
 
